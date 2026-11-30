@@ -56,10 +56,16 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,34px);margin-botto
 .rank{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--teal);margin-bottom:2px;display:block}
 .mono{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tealbg);color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.02em}
 .mono.cs{background:var(--slatebg);color:var(--slate)}
-.offices{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;max-width:1100px;padding-top:24px}
-.offices::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--line)}
-.offices .node{position:relative}.offices .node::before{content:"";position:absolute;top:-25px;left:50%;width:2px;height:24px;background:var(--line)}
-.offices a.node{min-height:84px}
+.apex{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px;align-items:center;width:100%}
+.senior{justify-self:start;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;max-width:330px;background:var(--bg)}
+.senh{margin:0;font-size:12.5px;font-weight:700;color:var(--teal)}.senn{margin:2px 0 8px;font-size:12.5px;color:var(--mute);line-height:1.35}
+.sen{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--rule);text-decoration:none}.sen .mono{width:30px;height:30px;font-size:11px}
+.sen small{display:block;font-size:11.5px;color:var(--teal);font-weight:600;line-height:1.2}.sen b{font-weight:600;font-size:14px;line-height:1.25}
+.stem.short{height:14px}
+.busl{font-size:13.5px;color:var(--mute);text-align:center;max-width:560px;padding:6px 14px;border:1px solid var(--rule);border-radius:20px;background:var(--bg)}.busl span{color:var(--ink);font-weight:600}
+.bus{width:calc(100% - 178px);min-width:0;height:2px;background:var(--line)}
+.heat{padding-top:14px}.tile.r1::before{content:"";position:absolute;top:-14px;left:50%;width:2px;height:14px;background:var(--line)}
+.go{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--bg);color:var(--teal);width:max-content;max-width:100%}
 .depthead{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;width:100%;margin:4px 0 12px;border-top:2px solid var(--line);padding-top:14px}
 .depthead h3{font-size:18px}
 .legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}.legend i{display:block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--soft),var(--teal))}
@@ -136,9 +142,9 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{ou
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500;border-top:0}td a{font-weight:600;text-decoration:none}
 footer{font-size:14px;color:var(--mute);border-top:3px double var(--ink)}footer p{max-width:80ch;margin:6px 0}
 .empty{padding:20px 0;color:var(--mute)}
-@media(max-width:900px){.offices{grid-template-columns:repeat(2,minmax(0,1fr))}.offices::before,.offices .node::before{display:none}.pillars{grid-template-columns:1fr}}
+@media(max-width:900px){.apex{grid-template-columns:1fr;justify-items:center}.apad{display:none}.senior{justify-self:stretch;max-width:none;order:-1;margin-bottom:8px}.pillars{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:0;padding-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--rule)}
- .offices{grid-template-columns:1fr}.pm b{font-size:20px}.tile{min-height:88px}.feed li{grid-template-columns:1fr;gap:4px}.when b{display:inline;margin-right:6px}.lvl{margin-left:calc(var(--d)*12px)}
+ .pm b{font-size:20px}.tile{min-height:88px}.feed li{grid-template-columns:1fr;gap:4px}.when b{display:inline;margin-right:6px}.lvl{margin-left:calc(var(--d)*12px)}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}html{scroll-behavior:auto}}
 </style>
@@ -157,15 +163,15 @@ footer{font-size:14px;color:var(--mute);border-top:3px double var(--ink)}footer 
 <section class="band" id="machinery" style="padding-top:0">
  <div class="wrap">
   <h2>The machinery of government</h2>
-  <p class="sub">From the Prime Minister through the great offices of state to every ministerial department. Department tiles are shaded by how much policy they published in the last seven days (see the key) — select one to open its chain of command.</p>
+  <p class="sub">Every ministerial department answers directly to the Prime Minister. The senior Cabinet, the great offices of state, sits beside the Prime Minister: senior in rank, not a layer of management. Tiles are shaded by how much policy each department published in the last seven days (see the key). Select one to open its chain of command.</p>
   <div class="tree">
-   <a class="node pm" id="pmnode"></a>
+   <div class="apex"><span class="apad"></span><a class="node pm" id="pmnode"></a><aside class="senior" id="senior" aria-labelledby="seniorh"><p class="senh" id="seniorh">Senior Cabinet</p><p class="senn">Most senior in rank, but departments do not report through them.</p><div id="offices"></div></aside></div>
    <div class="stem"></div>
-   <div class="offices" id="offices"></div>
-   <div class="stem"></div>
-   <div class="depthead"><h3 id="depcount">Ministerial departments</h3></div>
-   <div class="key" id="heatkey" style="width:100%"></div>
+   <div class="busl"><span id="depcount">23 ministerial departments</span> each led by a Secretary of State or equivalent, answering directly to the Prime Minister</div>
+   <div class="stem short"></div>
+   <div class="bus"></div>
    <div class="heat" id="heat"></div>
+   <div class="key" id="heatkey" style="width:100%;margin-top:16px"></div>
   </div>
  </div>
 </section>
@@ -244,15 +250,18 @@ const findCab=re=>cab.find(p=>p.r.some(r=>re.test(r)));
 const pm=findCab(/^Prime Minister$/)||cab[0];
 if(pm){const n=$('#pmnode');n.href=safe(pm.u);n.innerHTML=`<span class="mono">${esc(mono(pm.n))}</span><span><span class="rank">Prime Minister</span><b>${esc(clean(pm.n))}</b><small>${esc(pm.r.filter(r=>r!=='Prime Minister').join(' · '))}</small></span>`}
 const offices=[['First Secretary of State',/First Secretary of State|Deputy Prime Minister/],['Chancellor of the Exchequer',/^Chancellor of the Exchequer$/],['Foreign Secretary',/Foreign, Commonwealth/],['Home Secretary',/Home Department/]].map(([lab,re])=>[lab,findCab(re)]).filter(x=>x[1]);
-$('#offices').innerHTML=offices.map(([lab,p])=>`<a class="node" href="${esc(safe(p.u))}"><span class="mono">${esc(mono(p.n))}</span><span><span class="rank">${esc(lab)}</span><b>${esc(clean(p.n))}</b></span></a>`).join('');
+$('#offices').innerHTML=offices.map(([lab,p])=>`<a class="sen" href="${esc(safe(p.u))}"><span class="mono">${esc(mono(p.n))}</span><span><small>${esc(lab)}</small><b>${esc(clean(p.n))}</b></span></a>`).join('');
+const goTag={};offices.forEach(([lab,p])=>{const d=depts.find(d=>d.m[0]&&d.m[0].n===p.n)||depts.find(d=>d.m.some(m=>m.n===p.n));if(d)goTag[d.s]=(goTag[d.s]?goTag[d.s]+' · ':'')+lab.replace(' of the Exchequer','')});
+if(pm){const d=depts.find(d=>d.m[0]&&d.m[0].n===pm.n);if(d)goTag[d.s]=('Prime Minister'+(goTag[d.s]?' · '+goTag[d.s]:''))}
 
 /* heat map */
 const max=Math.max(1,...depts.map(d=>pulse[d.s]||0));
 $('#depcount').textContent=`${depts.length} ministerial departments`;
-$('#heat').innerHTML=ranked.map(d=>{const v=pulse[d.s]||0,h=Math.round(Math.sqrt(v/max)*85)/100;const lead=sos(d);return `<button class="tile${h>.5?' dk':''}" type="button" style="--h:${h}" data-s="${esc(d.s)}" aria-pressed="false" title="${esc(d.t)}: ${v} items in 7 days"><span class="top"><b>${esc(shortName(d))}</b></span><span class="n">${v}</span><small>${esc(lead?clean(lead.n):'')}</small></button>`}).join('');
+$('#heat').innerHTML=ranked.map(d=>{const v=pulse[d.s]||0,h=Math.round(Math.sqrt(v/max)*85)/100;const lead=sos(d);return `<button class="tile${h>.5?' dk':''}" type="button" style="--h:${h}" data-s="${esc(d.s)}" aria-pressed="false" title="${esc(d.t)}: ${v} items in 7 days"><span class="top"><b>${esc(shortName(d))}</b></span><span class="n">${v}</span><small>${esc(lead?clean(lead.n):'')}</small>${goTag[d.s]?`<span class="go">${esc(goTag[d.s])}</span>`:''}</button>`}).join('');
 
 {const shade=v=>Math.round(Math.sqrt(v/max)*85)/100;const vals=[...new Set([0,Math.round(max*.1),Math.round(max*.3),Math.round(max*.6),max])];
 $('#heatkey').innerHTML=`<b>Key</b><span class="sw">Tile colour = policy items published in the last 7 days (press releases, speeches, statements, papers, consultations)</span><span class="steps">${vals.map(v=>`<span><i style="background:color-mix(in srgb,var(--teal) ${shade(v)*100}%,var(--soft))"></i>${v}</span>`).join('')}</span><span class="sw">Number in the corner = that count</span><span class="sw"><i class="sel"></i>Outlined = department shown below</span>`}
+{const heat=$('#heat');const mark=()=>{const t=[...heat.children];if(!t.length)return;const top=t[0].offsetTop;t.forEach(x=>x.classList.toggle('r1',x.offsetTop===top));const last=t.filter(x=>x.offsetTop===top).pop();const bus=document.querySelector('.bus');if(bus&&last){const w=last.offsetLeft+last.offsetWidth/2-(t[0].offsetLeft+t[0].offsetWidth/2);bus.style.width=Math.max(2,w)+'px'}};const ro=new ResizeObserver(mark);ro.observe(heat)}
 $('#heat').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){focusDept(t.dataset.s);$('#focus').scrollIntoView()}});
 
 /* focus: chains of command */
