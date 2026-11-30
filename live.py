@@ -124,8 +124,10 @@ def streams():
     """Parliament TV: which of today's events are actually live (IsLive flag on each event page)."""
     try:
         xml, _ = get("https://data.parliamentlive.tv/api/event/feed", raw=True)
-    except Exception:
+    except Exception as e:
+        print("parliament tv feed failed:", e, file=sys.stderr)
         return {}
+    print("feed entries:", xml.count("<entry"), file=sys.stderr)
     today = datetime.datetime.now(datetime.timezone.utc).astimezone(datetime.timezone(datetime.timedelta(0)))
     out = {}
     for m in re.finditer(r"<id>([0-9a-f-]{36})</id><title[^>]*>([^<]*)</title><updated>([^<]*)</updated>", xml):
@@ -139,9 +141,12 @@ def streams():
         try:
             html, _ = get(f"https://parliamentlive.tv/Event/Index/{eid}", raw=True)
             v = re.search(r'name="IsLive" type="hidden" value="(\w+)"', html)
-            out[eid] = bool(v and v.group(1).lower() == "true")
-        except Exception:
-            pass
+            if v:
+                out[eid] = v.group(1).lower() == "true"
+            else:
+                print("no IsLive flag for", eid, len(html), file=sys.stderr)
+        except Exception as e:
+            print("event page failed", eid, e, file=sys.stderr)
     return out
 
 
