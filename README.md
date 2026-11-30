@@ -10,11 +10,16 @@ An independent tracker of the UK government: who leads each ministerial departme
 
 To run it locally: `python3 gen.py index.html` (Python 3.9+, no extra packages).
 
+## Live alerts
+
+`live.py` runs every 5 minutes (`.github/workflows/live-watch.yml`). It checks the Commons and Lords annunciators for ministerial statements, urgent questions, PMQs and private notice questions; whether 10 Downing Street is streaming on YouTube; and GOV.UK speeches and statements from the last 90 minutes. It writes `live.json` to the `live-data` branch, which the site reads every minute to show a "Live now" alert. GitHub can delay scheduled runs, so alerts may lag by a few minutes.
+
 ## Data sources
 
 - **GOV.UK Content API**: ministerial departments, ministers, boards and senior officials, and each department's official channels.
 - **GOV.UK Search API**: press releases, news, speeches, statements, policy papers, consultations, and the seven-day activity counts.
 - **UK Parliament Members API**: ministers' constituencies, Parliament profiles, and personal web and social links.
+- **UK Parliament**: Parliament TV live event feed and player, What's On calendar, and the chamber annunciators.
 - **Wikidata**: current First Ministers and mayors, and their social links. `devolved.py` holds a researched baseline (Nov 2026); a Wikidata holder replaces it only when their start date is newer, so stale records can't overwrite verified data.
 - **GOV.UK**: strategic authority tiers (Established, Mayoral, Foundation) under the English Devolution and Community Empowerment Act 2026.
 

@@ -1,0 +1,44 @@
+name: Live watcher
+
+# Checks every 5 minutes whether a politician has gone live with an announcement
+# (Commons/Lords statements, urgent questions, PMQs; 10 Downing Street on YouTube;
+# new GOV.UK speeches and statements) and publishes live.json to the live-data branch.
+# GitHub may delay scheduled runs at busy times.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: live.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check for live announcements
+        run: python live.py "$RUNNER_TEMP/live.json"
+      - name: Publish live.json to the live-data branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          git init -q -b live-data
+          cp "$RUNNER_TEMP/live.json" .
+          git config user.name "whitehall-watch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add live.json
+          git commit -qm "Live status $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live-data
