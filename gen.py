@@ -8,6 +8,7 @@ Usage: python3 gen.py index.html
 """
 import json, re, sys, datetime, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
+import devolved
 
 API = "https://www.gov.uk"
 NEWS_TYPES = ["press_release", "news_story", "speech", "written_statement", "oral_statement"]
@@ -190,7 +191,25 @@ def main(path):
         pulse[s] = r["total"]
     tot7 = search(NEWS_TYPES + POLICY_TYPES, slugs, 0, [("filter_public_timestamp", "from:" + since)])["total"]
 
+    # devolved and regional government (baseline + Wikidata), dropping dead personal websites
+    dev = devolved.build()
+    def alive(u):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 WhitehallWatch"}, method="GET")
+            with urllib.request.urlopen(req, timeout=12) as r:
+                return r.status < 400
+        except urllib.error.HTTPError as e:
+            return e.code in (401, 403, 405, 429)  # bot-blocked but live
+        except Exception:
+            return False
+    for a in dev:
+        for l in a.get("leaders", []):
+            w = l.get("links", {}).get("website")
+            if w and not alive(w):
+                l["links"].pop("website")
+
     data = {
+        "devolved": dev,
         "generated": now.isoformat(timespec="minutes"),
         "since": since,
         "depts": depts,
