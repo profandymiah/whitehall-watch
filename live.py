@@ -120,6 +120,31 @@ def fresh_govuk(slugs):
              "o": [o.get("acronym") or o.get("title") for o in x.get("organisations", [])][:2]} for x in r.get("results", [])]
 
 
+def streams():
+    """Parliament TV: which of today's events are actually live (IsLive flag on each event page)."""
+    try:
+        xml, _ = get("https://data.parliamentlive.tv/api/event/feed", raw=True)
+    except Exception:
+        return {}
+    today = datetime.datetime.now(datetime.timezone.utc).astimezone(datetime.timezone(datetime.timedelta(0)))
+    out = {}
+    for m in re.finditer(r"<id>([0-9a-f-]{36})</id><title[^>]*>([^<]*)</title><updated>([^<]*)</updated>", xml):
+        eid, title, upd = m.groups()
+        try:
+            t = datetime.datetime.fromisoformat(upd.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if (NOW - t).total_seconds() > 20 * 3600:
+            continue
+        try:
+            html, _ = get(f"https://parliamentlive.tv/Event/Index/{eid}", raw=True)
+            v = re.search(r'name="IsLive" type="hidden" value="(\w+)"', html)
+            out[eid] = bool(v and v.group(1).lower() == "true")
+        except Exception:
+            pass
+    return out
+
+
 def main(path):
     try:
         slugs = [x["base_path"].rsplit("/", 1)[-1] for x in
@@ -132,11 +157,12 @@ def main(path):
         "lords": chamber("LordsMain"),
         "no10": downing_street(),
         "fresh": fresh_govuk(slugs) if slugs else [],
+        "streams": streams(),
     }
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     c, l, n = data["commons"], data["lords"], data["no10"]
-    print(f"commons: {c.get('kind')} {c.get('title','')[:60]} ({(c.get('member') or {}).get('name','')}) | lords: {l.get('kind')} | no10 live: {n.get('live')} | fresh: {len(data['fresh'])}")
+    print(f"commons: {c.get('kind')} {c.get('title','')[:60]} ({(c.get('member') or {}).get('name','')}) | lords: {l.get('kind')} | no10 live: {n.get('live')} | fresh: {len(data['fresh'])} | live streams: {sum(data['streams'].values())}/{len(data['streams'])}")
 
 
 if __name__ == "__main__":

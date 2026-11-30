@@ -203,6 +203,22 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,34px);margin-botto
 .fresh li a{color:#fff;font-weight:600;text-decoration:none}.fresh li a:hover{color:#7fd0d5}.fresh li small{color:#a9b4b6;margin-right:8px}
 @media(max-width:600px){.alertbar{position:relative}}
 .notifyb{font:inherit;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;background:transparent;color:#7fd0d5;border:1px solid #2b3a3f;border-radius:16px;padding:0 12px;min-height:34px;cursor:pointer;margin-left:auto}
+.nowt .pact{display:flex;gap:14px;align-items:center}.nowt .rl{font:inherit;font-size:14px;color:#7fd0d5;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+.nowt .phint{flex-basis:100%;font-size:13px;color:#8f9b9d}
+.lvb{font:700 11px/1 Inter,sans-serif;padding:3px 7px;border-radius:9px;background:#e11d2a;color:#fff;vertical-align:middle;margin-left:6px}.lvb.off{background:#2b3a3f;color:#c4cdcf}
+.player iframe{z-index:1}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(18px,4vw,44px);background:radial-gradient(120% 120% at 0% 0%,#123a3f 0%,#0b1a1d 55%,#070d0f 100%)}
+.stage.done{background:radial-gradient(120% 120% at 0% 0%,#1f2a2d 0%,#11181a 60%,#0a0f10 100%)}
+.stage .st-top{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#ffb4a8}.stage.done .st-top{color:#a9b4b6}
+.stage .st-kind{font-size:13px;font-weight:700;color:#7fd0d5}
+.stage .st-title{font:400 clamp(22px,3vw,34px)/1.15 "Libre Caslon Text",serif;color:#fff;text-wrap:balance}
+.stage .st-who{font-size:15px;color:#e7ecec}.stage .st-who small{display:block;color:#a9b4b6;font-size:13px;margin-top:2px}
+.stage .st-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.wbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:24px;background:#e11d2a;color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.wbtn:hover{background:#ff2e3c;color:#fff}.stage.done .wbtn{background:#2f7d84}
+.stage .try{font:inherit;font-size:14px;font-weight:600;background:transparent;color:#e7ecec;border:1px solid #3a4b50;border-radius:22px;min-height:42px;padding:0 16px;cursor:pointer}
+.nowt .phint a{color:#7fd0d5}
+@media(max-width:600px){.player{aspect-ratio:auto;min-height:300px}.stage{position:relative;min-height:300px}}
 /* ---- feed ---- */
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -526,18 +542,26 @@ const HOT=/Ministerial statement|Urgent Question|Statement|Private Notice Questi
 function endFor(title){const t=title.replace(/^BSL - /,'').toLowerCase();let best=null;
  agenda.forEach(e=>{const nm=((e.Committee&&e.Committee.Description)||'').toLowerCase();
   if(nm&&nm===t&&e.EndTime)best=e.EndTime;});return best}
-function isLive(s){if(s.date!==ldnDate())return false;const e=endFor(s.title);if(e&&e<nowHM())return false;return nowHM()<'23:30'}
-function play(s){cur=s;$('#player').innerHTML=`<iframe src="https://videoplayback.parliamentlive.tv/Player/Index/${s.id}?audioOnly=False&autoStart=False" title="${esc(s.title)} on Parliament TV" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
- $('#nowt').innerHTML=`<b>${esc(s.title)}</b><a href="https://parliamentlive.tv/Event/Index/${s.id}">Open on Parliament TV ↗</a>`;
+function liveMap(){const L=window.__wwLive;return L&&L.streams&&L.updated&&(Date.now()-Date.parse(L.updated))<25*60*1000?L.streams:null}
+function isLive(s){if(s.date!==ldnDate())return false;const m=liveMap();if(m&&s.id in m)return m[s.id];return null}
+function chamberInfo(s){const L=window.__wwLive;if(!L||!L.updated||(Date.now()-Date.parse(L.updated))>25*60*1000)return null;
+ const c=/^(BSL - )?House of Commons$/.test(s.title)?L.commons:/^House of Lords$/.test(s.title)?L.lords:null;return c&&c.sitting?c:null}
+function play(s,embed){cur=s;const lv=isLive(s);const ended=lv===false||s.date!==ldnDate();const url=`https://parliamentlive.tv/Event/Index/${s.id}`;
+ if(embed){$('#player').innerHTML=`<div class="ph">Connecting to Parliament TV…</div><iframe src="https://videoplayback.parliamentlive.tv/Player/Index/${s.id}?audioOnly=False&autoStart=True" title="${esc(s.title)} on Parliament TV" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`}
+ else{const c=chamberInfo(s);const m=c&&c.member;const role=m&&window.wwRoleOf?window.wwRoleOf(m.name):'';
+  $('#player').innerHTML=`<div class="stage${ended?' done':''}"><div class="st-top"><span class="ldot${lv===true?' on':''}"></span>${lv===true?'Live now':ended?'Finished: recording available':'Today'} · ${esc(s.title.replace(/^BSL - /,'')+(s.title.startsWith('BSL')?' (British Sign Language)':''))}</div>
+  ${c?`<div class="st-kind">${esc(c.label)}${c.since?' · since '+esc(String(c.since).slice(11,16)):''}</div><div class="st-title">${esc(c.title||c.head||'')}</div>${m?`<div class="st-who">${esc(m.name)}${role?', '+esc(role):''}<small>${esc([m.party,m.seat].filter(Boolean).join(' · '))}</small></div>`:''}`:`<div class="st-title">${esc(s.title.replace(/^BSL - /,''))}</div><div class="st-who"><small>${s.date===ldnDate()?'Started '+esc(s.hm):esc(new Date(s.ts).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</small></div>`}
+  <div class="st-btns"><a class="wbtn" href="${url}" target="_blank" rel="noopener">▶ ${ended?'Watch the recording':'Watch live'} on Parliament TV</a><button type="button" class="try">Try playing here</button></div></div>`}
+ $('#nowt').innerHTML=`<span class="phint">${embed?'If this says the embed player is unavailable, Parliament TV is not allowing playback on other sites right now: use the button to watch on Parliament TV.':'Parliament TV currently limits its player on other websites, so video opens on Parliament TV in a new tab. “Try playing here” works when they allow it.'} Also live on <a href="https://www.bbc.co.uk/iplayer/live/bbcparliament" target="_blank" rel="noopener">BBC Parliament</a> (UK).</span>`;
  document.querySelectorAll('.sbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===s.id))}
 function renderStreams(){const today=streams.filter(s=>s.date===ldnDate());const list=today.length?today:streams.slice(0,6);
  $('#strh').textContent=today.length?'On Parliament TV today':'Most recent on Parliament TV';
- const anyLive=list.some(isLive);$('#ldot').classList.toggle('on',anyLive);$('#livepill').classList.toggle('on',anyLive);
+ const anyLive=list.some(x=>isLive(x)===true);$('#ldot').classList.toggle('on',anyLive);$('#livepill').classList.toggle('on',anyLive);
  $('#livepill span').textContent=anyLive?'Parliament is live now':'Watch Parliament';
- const rank=s=>(isLive(s)?0:1)*10+(/^House of Commons$/.test(s.title)?0:/^House of Lords$/.test(s.title)?1:/^BSL/.test(s.title)?3:2);
+ const rank=s=>(isLive(s)===true?0:isLive(s)===null?1:2)*10+(/^House of Commons$/.test(s.title)?0:/^House of Lords$/.test(s.title)?1:/^BSL/.test(s.title)?3:2);
  const sorted=[...list].sort((a,b)=>rank(a)-rank(b)||b.ts.localeCompare(a.ts));
- $('#slist').innerHTML=sorted.map(s=>`<li><button class="sbtn" type="button" data-id="${esc(s.id)}" aria-pressed="false"><span><b>${esc(s.title.replace(/^BSL - /,'')+(s.title.startsWith('BSL')?' (British Sign Language)':''))}</b><small>${s.date===ldnDate()?'Started '+esc(s.hm):esc(new Date(s.ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))+', '+esc(s.hm)}</small></span>${isLive(s)?'<em>LIVE</em>':'<em class="off">Ended</em>'}</button></li>`).join('')||'<li style="color:#a9b4b6">Nothing scheduled.</li>';
- if(!userPicked&&sorted[0]&&(!cur||cur.id!==sorted[0].id))play(sorted[0]);else if(cur)play(cur)}
+ $('#slist').innerHTML=sorted.map(s=>`<li><button class="sbtn" type="button" data-id="${esc(s.id)}" aria-pressed="false"><span><b>${esc(s.title.replace(/^BSL - /,'')+(s.title.startsWith('BSL')?' (British Sign Language)':''))}</b><small>${s.date===ldnDate()?'Started '+esc(s.hm):esc(new Date(s.ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))+', '+esc(s.hm)}</small></span>${isLive(s)===true?'<em>LIVE</em>':isLive(s)===false||s.date!==ldnDate()?'<em class="off">Ended</em>':'<em class="off">Today</em>'}</button></li>`).join('')||'<li style="color:#a9b4b6">Nothing scheduled.</li>';
+ if(!userPicked&&sorted[0]&&(!cur||cur.id!==sorted[0].id))play(sorted[0]);else document.querySelectorAll('.sbtn').forEach(b=>b.setAttribute('aria-pressed',cur&&b.dataset.id===cur.id))}
 function loadStreams(){return fetch('https://data.parliamentlive.tv/api/event/feed',{cache:'no-store'}).then(r=>r.text()).then(t=>{
  const x=new DOMParser().parseFromString(t,'application/xml');
  streams=[...x.querySelectorAll('entry')].map(e=>{const id=(e.querySelector('id')||{}).textContent||'';const ts=(e.querySelector('updated')||{}).textContent||'';const d=new Date(ts);
@@ -552,6 +576,8 @@ function renderAgenda(){const groups=[['Commons chamber',e=>e.House==='Commons'&
  $('#agh').textContent='Today in Parliament, '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'});
  $('#agrid').innerHTML=cols||'<p style="color:#a9b4b6;margin:0">Neither House is sitting today. Recent recordings are listed above.</p>'}
 $('#slist').addEventListener('click',e=>{const b=e.target.closest('.sbtn');if(!b)return;const s=streams.find(x=>x.id===b.dataset.id);if(s){userPicked=true;play(s)}});
+$('#player').addEventListener('click',e=>{if(e.target.closest('.try')&&cur)play(cur,true)});
+window.wwRefreshStreams=()=>{if(streams.length){renderStreams();if(cur&&!$('#player iframe'))play(cur)}};
 window.wwPlayHouse=house=>{const s=streams.filter(x=>x.date===ldnDate()).find(x=>x.title==='House of '+house)||streams.find(x=>x.title==='House of '+house);if(s){userPicked=true;play(s)}$('#watch').scrollIntoView()};
 window.wwPlayYT=(id,title)=>{if(!/^[\w-]{11}$/.test(id))return;userPicked=true;cur=null;$('#player').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(title||'10 Downing Street live')}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;$('#nowt').innerHTML=`<b>${esc(title||'10 Downing Street, live')}</b><a href="https://www.youtube.com/watch?v=${id}">Open on YouTube ↗</a>`;document.querySelectorAll('.sbtn').forEach(b=>b.setAttribute('aria-pressed','false'));$('#watch').scrollIntoView()};
 function tick(){return Promise.all([loadStreams(),loadAgenda()]).then(()=>{renderStreams();renderAgenda()})}
@@ -563,7 +589,7 @@ tick();setInterval(()=>{if(!document.hidden)tick()},120000);
 const HOTK={statement:1,uq:1,pmqs:1,pnq:1};
 const allMin=depts.flatMap(d=>d.m.map(m=>({...m,dept:d.t})));
 const roleOf=n=>{const k=String(n||'').toLowerCase();const m=allMin.find(x=>clean(x.n).replace(/ MP$/,'').toLowerCase().endsWith(k)||clean(x.n).toLowerCase().includes(k));return m?m.r.filter(r=>!/^Minister for the (Union|Civil Service)$/.test(r))[0]||m.r[0]:''};
-const hm=t=>t?String(t).slice(11,16):'';
+const hm=t=>t?String(t).slice(11,16):'';window.wwRoleOf=roleOf;
 let lastKey='',notifyOn=false;
 try{notifyOn=localStorage.getItem('ww-notify')==='1'&&'Notification' in window&&Notification.permission==='granted'}catch(e){}
 const nb=$('#notifyb');if('Notification' in window){nb.hidden=false;const lab=()=>nb.textContent=notifyOn?'Alerts on (this tab)':'Alert me when a minister goes live';lab();
@@ -586,7 +612,7 @@ function render(L){const fresh=L&&L.updated&&(Date.now()-Date.parse(L.updated))<
  const fr=(L.fresh||[]);$('#fresh').hidden=!fr.length;$('#freshl').innerHTML=fr.map(x=>`<li><small>${esc(new Date(x.ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}))} · ${esc(KIND[x.k]||x.k)}${(x.o||[]).length?' · '+esc(x.o.join(', ')):''}</small><a href="${esc(safe(x.u))}">${esc(x.t)}</a></li>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-house],[data-yt]');if(!b||!b.closest('#alertbar,#nowgrid'))return;
  if(b.dataset.yt){const L=window.__wwLive||{};window.wwPlayYT&&window.wwPlayYT(b.dataset.yt,(L.no10||{}).title)}else window.wwPlayHouse&&window.wwPlayHouse(b.dataset.house)});
-function poll(){fetch(LIVE_URL+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(L=>{window.__wwLive=L;render(L)}).catch(()=>{})}
+function poll(){fetch(LIVE_URL+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(L=>{window.__wwLive=L;render(L);window.wwRefreshStreams&&window.wwRefreshStreams()}).catch(()=>{})}
 poll();setInterval(()=>{if(!document.hidden||notifyOn)poll()},60000);
 }
 /* consultations */
