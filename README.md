@@ -6,7 +6,7 @@ An independent tracker of the UK government: who leads each ministerial departme
 
 ## How it stays up to date
 
-`gen.py` pulls fresh data and writes it into the `<script id="ww-data">` block in `index.html`. A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs it twice a day (07:47 and 17:47 UK time), commits the result and republishes the site. You can also run it any time from the repo's **Actions** tab → *Refresh and publish* → *Run workflow*.
+`gen.py` pulls fresh data and writes it into the `<script id="ww-data">` block in `index.html`. A GitHub Actions workflow (`.github/workflows/refresh.yml`) runs it once a day (around 06:47 UK time; GitHub can delay scheduled runs), commits the result and republishes the site. You can also run it any time from the repo's **Actions** tab → *Refresh and publish* → *Run workflow*.
 
 To run it locally: `python3 gen.py index.html` (Python 3.9+, no extra packages).
 

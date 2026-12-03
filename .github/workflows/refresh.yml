@@ -2,8 +2,8 @@ name: Refresh and publish
 
 on:
   schedule:
-    # 07:47 and 17:47 UK time (GMT); an hour later in summer time
-    - cron: "47 7,17 * * *"
+    # Once a day, 06:47 UK time (GMT); an hour later in summer time
+    - cron: "47 6 * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [refresh]
