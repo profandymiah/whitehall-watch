@@ -247,6 +247,10 @@ h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,34px);margin-botto
 .ev .acts a.pri{background:var(--teal);border-color:var(--teal);color:var(--bg)}.ev.parl .acts a.pri{background:#6b4fa0;border-color:#6b4fa0;color:#fff}
 .ev .acts a:hover,.ev .acts button:hover{border-color:var(--teal)}
 @media(max-width:600px){.ev{grid-template-columns:1fr;gap:6px}.ev .dl{text-align:left;display:flex;align-items:baseline;gap:8px}.ev .dl b{display:inline;font-size:24px}.ev .dl span{display:inline;margin:0}}
+.cdepts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.cdept{font:inherit;font-size:12.5px;font-weight:700;line-height:1.25;text-align:left;padding:4px 10px;border-radius:12px;border:0;background:var(--teal);color:var(--bg);cursor:pointer;min-height:28px}
+.cdept:hover{filter:brightness(1.15)}
+#consdept{flex:0 1 420px}
 /* ---- feed ---- */
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -398,7 +402,7 @@ footer{font-size:14px;color:var(--mute);border-top:3px double var(--ink)}footer 
 </section>
 
 <section class="band alt" id="consultations">
- <div class="wrap"><h2>Open consultations</h2><p class="sub">Live opportunities to respond, ordered by closing date.</p><div class="key"><b>Key</b><span class="sw"><span style="font:400 20px/1 'Libre Caslon Text',serif;color:var(--warn)">9</span>Closes within 14 days</span><span class="sw"><span style="font:400 20px/1 'Libre Caslon Text',serif;color:var(--teal)">40</span>More than two weeks left</span></div><ul class="cons" id="cons"></ul></div>
+ <div class="wrap"><h2>Open consultations</h2><p class="sub">Live opportunities to respond, ordered by closing date.</p><div class="key"><b>Key</b><span class="sw"><span style="font:400 20px/1 'Libre Caslon Text',serif;color:var(--warn)">9</span>Closes within 14 days</span><span class="sw"><span style="font:400 20px/1 'Libre Caslon Text',serif;color:var(--teal)">40</span>More than two weeks left</span></div><div class="ctrl"><select id="consdept" aria-label="Filter consultations by department"><option value="">All departments</option></select></div><div class="status" id="consstatus" aria-live="polite"></div><ul class="cons" id="cons"></ul></div>
 </section>
 
 <section class="band" id="cabinet">
@@ -714,7 +718,16 @@ $('#evlist').addEventListener('click',e=>{const m=e.target.closest('.mr');if(m){
 render();
 }}
 /* consultations */
-$('#cons').innerHTML=(D.open||[]).map(c=>{const d=daysLeft(c.close);return `<li><div class="days${d<=14?' soon':''}">${d}<small>days left</small></div><div><a href="${esc(safe(c.u))}">${esc(c.t)}</a><div class="meta">${esc(c.o.map(s=>short(bySlug[s])).join(', '))} · closes ${fmtY(c.close)}</div></div></li>`}).join('')||'<li class="empty">No open consultations in the current snapshot.</li>';
+{const C=(D.open||[]).filter(c=>!c.close||Date.parse(c.close)>Date.now());let cd='';
+const cnt={};C.forEach(c=>c.o.forEach(s=>cnt[s]=(cnt[s]||0)+1));
+$('#consdept').insertAdjacentHTML('beforeend',Object.keys(cnt).filter(s=>bySlug[s]).sort((a,b)=>bySlug[a].t.localeCompare(bySlug[b].t)).map(s=>`<option value="${esc(s)}">${esc(bySlug[s].t)} (${cnt[s]})</option>`).join(''));
+const rc=()=>{const L=C.filter(c=>!cd||c.o.includes(cd));$('#consdept').value=cd;
+ $('#consstatus').innerHTML=`${L.length} open consultation${L.length===1?'':'s'}${cd?' from '+esc(bySlug[cd].t)+' <button type="button" id="consclr">Show all departments</button>':''}`;
+ $('#cons').innerHTML=L.map(c=>{const d=daysLeft(c.close);return `<li><div class="days${d<=14?' soon':''}">${d}<small>days left</small></div><div><div class="cdepts">${c.o.filter(s=>bySlug[s]).map(s=>`<button type="button" class="cdept" data-s="${esc(s)}" title="Show only ${esc(bySlug[s].t)}">${esc(bySlug[s].t)}</button>`).join('')}</div><a href="${esc(safe(c.u))}">${esc(c.t)}</a><div class="meta">Closes ${fmtY(c.close)}</div></div></li>`}).join('')||'<li class="empty">No open consultations in the current snapshot.</li>'};
+$('#consdept').addEventListener('change',e=>{cd=e.target.value;rc()});
+$('#cons').addEventListener('click',e=>{const b=e.target.closest('.cdept');if(b){cd=cd===b.dataset.s?'':b.dataset.s;rc();$('#consultations').scrollIntoView({block:'start'})}});
+$('#consstatus').addEventListener('click',e=>{if(e.target.id==='consclr'){cd='';rc()}});
+rc();}
 
 /* cabinet */
 $('#cabsub').textContent=`${cab.length} Cabinet ministers, plus ${(D.attends||[]).length} who also attend Cabinet.`;
