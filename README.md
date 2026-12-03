@@ -20,6 +20,7 @@ To run it locally: `python3 gen.py index.html` (Python 3.9+, no extra packages).
 - **GOV.UK Search API**: press releases, news, speeches, statements, policy papers, consultations, and the seven-day activity counts.
 - **UK Parliament Members API**: ministers' constituencies, Parliament profiles, and personal web and social links.
 - **UK Parliament**: Parliament TV live event feed and player, What's On calendar, and the chamber annunciators.
+- **Calls for evidence**: GOV.UK search and content APIs (every open call for evidence, with deadline, response route and call document) and the UK Parliament committees API (select committee inquiries accepting written evidence). See `calls.py`.
 - **Wikidata**: current First Ministers and mayors, and their social links. `devolved.py` holds a researched baseline (Nov 2026); a Wikidata holder replaces it only when their start date is newer, so stale records can't overwrite verified data.
 - **GOV.UK**: strategic authority tiers (Established, Mayoral, Foundation) under the English Devolution and Community Empowerment Act 2026.
 

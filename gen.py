@@ -9,6 +9,7 @@ Usage: python3 gen.py index.html
 import json, re, sys, datetime, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import devolved
+import calls
 
 API = "https://www.gov.uk"
 NEWS_TYPES = ["press_release", "news_story", "speech", "written_statement", "oral_statement"]
@@ -208,7 +209,10 @@ def main(path):
             if w and not alive(w):
                 l["links"].pop("website")
 
+    evidence = calls.build()
+
     data = {
+        "evidence": evidence,
         "devolved": dev,
         "generated": now.isoformat(timespec="minutes"),
         "since": since,
