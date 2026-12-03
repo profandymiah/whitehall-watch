@@ -5,6 +5,8 @@ on:
     # 07:47 and 17:47 UK time (GMT); an hour later in summer time
     - cron: "47 7,17 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [refresh]
   push:
     branches: [main]
 

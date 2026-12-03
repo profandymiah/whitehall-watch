@@ -18,10 +18,17 @@ FIELDS = ["title", "description", "link", "public_timestamp", "organisations",
           "content_store_document_type", "end_date"]
 
 
-def get(url):
+def get(url, tries=3):
     req = urllib.request.Request(url, headers={"User-Agent": "WhitehallWatch/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception:
+            if n == tries - 1:
+                raise
+            import time
+            time.sleep(2 * (n + 1))
 
 
 def search(types, orgs, count=20, extra=None):
