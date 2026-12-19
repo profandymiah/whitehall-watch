@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-19T10:03:10+00:00",
+ "commons": {
+  "sitting": true,
+  "updated": "2026-12-17T17:17:44.961",
+  "kind": "business",
+  "label": "In the chamber",
+  "head": "",
+  "title": "",
+  "member": null,
+  "since": "2026-12-17T17:17:45.1853458",
+  "messages": []
+ },
+ "lords": {
+  "sitting": true,
+  "updated": "2026-12-17T17:48:26.368",
+  "kind": "business",
+  "label": "In the chamber",
+  "head": "",
+  "title": "",
+  "member": null,
+  "since": null,
+  "messages": []
+ },
+ "no10": {
+  "live": false,
+  "videoId": "",
+  "title": ""
+ },
+ "fresh": [],
+ "streams": {}
+}
