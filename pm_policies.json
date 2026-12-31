@@ -1,0 +1,370 @@
+{
+ "reviewed": "2026-12-31",
+ "pm": "Andy Burnham",
+ "since": "2026-07-20",
+ "mandate": [
+  {
+   "t": "Elected mandate: Labour's 2024 manifesto",
+   "d": "Labour won the July 2024 general election under Keir Starmer. Burnham became Labour leader unopposed on 17 July 2026 and Prime Minister on 20 July 2026, with no new general election. He has said he will keep the existing fiscal rules and the manifesto pledge not to raise income tax, National Insurance or VAT.",
+   "u": "https://lordslibrary.parliament.uk/?p=29047",
+   "src": "Lords Library"
+  },
+  {
+   "t": "Legislative programme: King's Speech, 13 May 2026",
+   "d": "37 bills for the 2026–27 session, set out under Starmer before Burnham took office. The Lords Library notes it is unclear how far the Burnham government will pursue them.",
+   "u": "https://commonslibrary.parliament.uk/research-briefings/CBP-10893/",
+   "src": "Commons Library"
+  },
+  {
+   "t": "His own agenda: Hope for Britain, the 10-year plan (17 Dec 2026)",
+   "d": "A 200-page plan setting out his programme for the next decade. Much of it depends on a 2027 spending review and on winning the next election.",
+   "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+   "src": "ITV News"
+  },
+  {
+   "t": "Next general election",
+   "d": "Must be held by 2029. Several plans, including Lords reform and electoral reform, are framed as commitments for or before that election.",
+   "u": "https://www.businessday.co.za/world/2026-09-29-uk-pm-burnham-wants-to-scrap-the-first-past-the-post-electoral-system/",
+   "src": "Reuters / BusinessDay"
+  }
+ ],
+ "themes": [
+  {
+   "id": "cost",
+   "t": "Cost of living",
+   "items": [
+    {
+     "t": "VAT removed from household electricity bills",
+     "d": "VAT cut from 5% to 0% on domestic electricity in Great Britain, saving about £45 a year for an average household. Extended at the Budget to July 2027.",
+     "st": "inforce",
+     "when": "1 Oct 2026 – 1 Jul 2027",
+     "law": "Temporary zero rate enacted Sept 2026; HMRC Revenue and Customs Brief 10 (2026)",
+     "u": "https://www.gov.uk/government/publications/revenue-and-customs-brief-10-2026-temporary-zero-rate-of-vat-for-domestic-electricity-in-great-britain/temporary-zero-rate-of-vat-for-domestic-electricity-in-great-britain",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "£2 cap on single bus fares",
+     "d": "Replaces the £3 cap on participating bus services in England outside London, backed by £400m.",
+     "st": "scheduled",
+     "when": "1 Jan – 31 Dec 2027",
+     "law": "Funding scheme: no new law needed (written statement, 22 Jul 2026)",
+     "u": "https://www.gov.uk/government/speeches/2-bus-fares-from-january-2027",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "£100 winter energy payment",
+     "d": "A £100 Household Energy Payment for up to 20 million households in council tax bands A to D in England, paid directly into bank accounts, with funding for similar support in the rest of the UK.",
+     "st": "scheduled",
+     "when": "Winter 2026–27",
+     "law": "Budget, 28 Oct 2026",
+     "u": "https://www.gov.uk/government/news/budget-2026-breathing-space-for-today-hope-for-the-future",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "Gas standing charges abolished",
+     "d": "The gas standing charge is removed from next year, with similar reform expected for electricity bills. The 5p fuel duty cut is also extended to July 2027.",
+     "st": "scheduled",
+     "when": "2027",
+     "law": "Budget, 28 Oct 2026",
+     "u": "https://www.investments.halifax.co.uk/research-centre/news-centre/article/?id=23939129&type=bsm",
+     "src": "Halifax / Sharecast"
+    },
+    {
+     "t": "National Living Wage up 3.9%",
+     "d": "Rise for the National Minimum Wage and National Living Wage, covering about 2.3 million low-paid workers.",
+     "st": "scheduled",
+     "when": "April 2027",
+     "law": "Budget, 28 Oct 2026",
+     "u": "https://bmmagazine.co.uk/news/budget-2026-healey-key-measures-business/",
+     "src": "Business Matters"
+    }
+   ]
+  },
+  {
+   "id": "housing",
+   "t": "Housing and homelessness",
+   "items": [
+    {
+     "t": "End rough sleeping",
+     "d": "An extra £340m to end long-term rough sleeping, supporting at least 3,000 people over five years. The Rough Sleeping Programme has since grown to £874m over three years.",
+     "st": "underway",
+     "when": "Announced 20 Jul 2026; five-year programme",
+     "law": "Rough Sleeping Programme (funding, no new law)",
+     "u": "https://www.gov.uk/government/news/new-pm-says-government-can-bring-back-hope-to-britain-and-launches-drive-to-end-rough-sleeping-at-the-earliest-opportunity",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "Your First Home scheme",
+     "d": "First-time buyers of new-build homes in England can buy with a 2.5% deposit plus a 20% government equity loan.",
+     "st": "scheduled",
+     "when": "Applications Feb 2027; first sales Apr 2027",
+     "law": "Government scheme (details confirmed at the Budget)",
+     "u": "https://www.gov.uk/government/publications/your-first-home/your-first-home",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "£20bn more for council homes",
+     "d": "Takes council and affordable housebuilding to £60bn, adding £20bn to the existing £40bn programme, paid for by dropping the next wave of carbon capture and storage.",
+     "st": "announced",
+     "when": "Funding to be set in the 2027 spending review",
+     "law": "10-year plan",
+     "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+     "src": "ITV News"
+    }
+   ]
+  },
+  {
+   "id": "care",
+   "t": "Health, care and pensions",
+   "items": [
+    {
+     "t": "National Care Service, free at the point of use",
+     "d": "An NHS-style adult social care service. Baroness Casey's commission was brought forward from 2028 and published its interim report in December 2026.",
+     "st": "review",
+     "when": "Final recommendations summer 2027",
+     "law": "Independent Commission on Adult Social Care; no bill yet",
+     "u": "https://www.gov.uk/government/news/prime-minister-andy-burnham-sets-out-plans-for-a-new-national-care-service",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "State pension triple lock changed",
+     "d": "To help pay for social care, pensions would rise by inflation (CPI) or 2.5%, whichever is higher, dropping the link to average earnings. Until then the triple lock applies: pensions rise 3.9% in April 2027.",
+     "st": "announced",
+     "when": "From 2030",
+     "law": "Not yet legislated",
+     "u": "https://www.itv.com/news/2026-09-29/andy-burnham-social-care-nhs-triple-lock-pensions",
+     "src": "ITV News"
+    },
+    {
+     "t": "Hospice funding",
+     "d": "An extra £100m a year for hospices for five years, alongside a 'Live Well' approach to community health.",
+     "st": "announced",
+     "when": "Five years",
+     "law": "10-year plan",
+     "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+     "src": "ITV News"
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "t": "Transport",
+   "items": [
+    {
+     "t": "60p-a-mile cap on long-distance rail fares",
+     "d": "Caps long-distance Anytime tickets, including last-minute bookings, cutting the price of about 5 million journeys a year.",
+     "st": "scheduled",
+     "when": "From the launch of Great British Railways in 2027",
+     "law": "Delivered through Great British Railways (Railways Bill)",
+     "u": "https://www.gov.uk/government/news/pms-10-year-plan-for-britain-end-to-rip-off-rail-fares-and-free-bus-travel-for-16-and-17-year-olds-17-december-2026",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "Free bus travel for 16 and 17-year-olds",
+     "d": "Across England.",
+     "st": "announced",
+     "when": "From April 2028",
+     "law": "10-year plan",
+     "u": "https://www.gov.uk/government/news/pms-10-year-plan-for-britain-end-to-rip-off-rail-fares-and-free-bus-travel-for-16-and-17-year-olds-17-december-2026",
+     "src": "GOV.UK"
+    }
+   ]
+  },
+  {
+   "id": "ownership",
+   "t": "Water, energy and public ownership",
+   "items": [
+    {
+     "t": "Failing water companies into public or not-for-profit ownership",
+     "d": "Companies that 'seriously and persistently' fail get a chance to improve, then move to public, mutual or not-for-profit ownership with compensation based on independent valuation. Repeals the Water Act 1989 limit on public ownership. Nine new reservoirs planned.",
+     "st": "legislating",
+     "when": "New law due in 2027",
+     "law": "Water bill to be introduced (repealing Water Act 1989 restrictions)",
+     "u": "https://www.gov.uk/government/news/failing-water-companies-to-be-brought-into-public-or-not-for-profit-ownership-under-pms-water-overhaul-in-his-10-year-plan-for-britain-17-december-202",
+     "src": "GOV.UK"
+    },
+    {
+     "t": "Great British Grid",
+     "d": "A new publicly owned body within Great British Energy to invest in and compete for electricity network projects. Funded from GB Energy's existing budget; no existing assets nationalised.",
+     "st": "underway",
+     "when": "Announced 29 Sep 2026",
+     "law": "Under existing Great British Energy Act 2025",
+     "u": "https://www.gov.uk/government/news/great-british-grid-to-speed-up-connections-and-cut-bills",
+     "src": "GOV.UK"
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "t": "Devolution and how the country is run",
+   "items": [
+    {
+     "t": "Devolution to every part of England",
+     "d": "Builds on the English Devolution and Community Empowerment Act 2026, passed under Starmer. Burnham's target: at least 91% of England covered by a devolution deal by end-2027 and all of it by 2028.",
+     "st": "inforce",
+     "when": "Act in force from 29 Apr 2026; full coverage by 2028",
+     "law": "English Devolution and Community Empowerment Act 2026",
+     "lawu": "https://www.legislation.gov.uk/ukpga/2026/23",
+     "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+     "src": "ITV News"
+    },
+    {
+     "t": "Tax-sharing for metro mayors",
+     "d": "Mayors in England get further powers and a share of revenue, starting with locally raised business rates, and eventually a share of income tax.",
+     "st": "scheduled",
+     "when": "Business rates from spring 2027",
+     "law": "Budget, 28 Oct 2026",
+     "u": "https://lordslibrary.parliament.uk/?p=29016",
+     "src": "Lords Library"
+    },
+    {
+     "t": "'No 10 in the North'",
+     "d": "A Downing Street base in the North to drive devolution and regional growth.",
+     "st": "inforce",
+     "when": "Set up after he took office",
+     "law": "Administrative",
+     "u": "https://www.itv.com/news/2026-06-29/how-is-andy-burnham-planning-to-fix-politics",
+     "src": "ITV News"
+    },
+    {
+     "t": "Replace the House of Lords with an elected Senate",
+     "d": "A smaller 'Senate of the Nations and Regions' derived from votes cast at the next general election. Size, powers and seat allocation not yet set out.",
+     "st": "legislating",
+     "when": "Legislation before the next general election",
+     "law": "Bill not yet introduced",
+     "u": "https://www.aljazeera.com/news/2026/12/17/uks-burnham-announces-plan-to-replace-house-of-lords-with-elected-senate",
+     "src": "Al Jazeera"
+    },
+    {
+     "t": "Electoral reform commission",
+     "d": "A national commission on changing the voting system, with all parties invited, and a Labour manifesto commitment to change the system at the next election.",
+     "st": "announced",
+     "when": "Commission announced Sep 2026",
+     "law": "No bill; manifesto commitment",
+     "u": "https://www.timeslive.co.za/news/world/2026-09-29-uk-pm-burnham-wants-to-scrap-the-first-past-the-post-electoral-system/",
+     "src": "Reuters / TimesLIVE"
+    },
+    {
+     "t": "Digital ID scheme scrapped",
+     "d": "Ended Starmer's planned national digital ID for all adults, redirecting the money to cost-of-living measures.",
+     "st": "inforce",
+     "when": "Scrapped 20 Jul 2026",
+     "law": "Scheme dropped",
+     "u": "https://www.itv.com/news/2026-07-18/burnham-to-scrap-digital-id-to-focus-on-cost-of-living-in-reset-of-priorities",
+     "src": "ITV News"
+    }
+   ]
+  },
+  {
+   "id": "economy",
+   "t": "Economy, business and tax",
+   "items": [
+    {
+     "t": "Business rates cut for pubs, clubs and music venues",
+     "d": "20% off for these venues in England (about £1,100 for a typical pub). Small Business Rate Relief threshold for retail, hospitality and leisure raised from £12,000 to £18,000.",
+     "st": "scheduled",
+     "when": "April 2027",
+     "law": "Budget, 28 Oct 2026",
+     "u": "https://bmmagazine.co.uk/news/budget-2026-healey-key-measures-business/",
+     "src": "Business Matters"
+    },
+    {
+     "t": "Higher Bank Surcharge to fund energy help",
+     "d": "Bank Surcharge up 3 points to 6% on top of 25% corporation tax, described as time-limited, to pay for energy support.",
+     "st": "scheduled",
+     "when": "January 2027, for 15 months",
+     "law": "Budget, 28 Oct 2026; Finance Bill",
+     "u": "https://www.itv.com/news/2026-10-28/chancellor-john-healey-reveals-what-is-in-his-first-budget",
+     "src": "ITV News"
+    },
+    {
+     "t": "Government stakes in British AI",
+     "d": "Strategic stakes in British AI companies, control over AI models behind 'critical national functions', and backing for home-grown AI in business and the NHS.",
+     "st": "announced",
+     "when": "No date set",
+     "law": "10-year plan",
+     "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+     "src": "ITV News"
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "t": "Borders and the world",
+   "items": [
+    {
+     "t": "Deporting foreign offenders to third countries",
+     "d": "The most dangerous foreign criminals with no right to stay would be deported to a third country if they cannot be returned to their own.",
+     "st": "announced",
+     "when": "No date set",
+     "law": "10-year plan",
+     "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+     "src": "ITV News"
+    },
+    {
+     "t": "Relationship with the EU",
+     "d": "Options range from a closer relationship to joining the single market or customs union, or rejoining. The government will set out its preferred route before the next general election.",
+     "st": "review",
+     "when": "Before the next general election",
+     "law": "10-year plan",
+     "u": "https://www.itv.com/news/2026-12-17/key-points-from-andy-burnhams-10-year-plan",
+     "src": "ITV News"
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "d": "2026-07-20",
+   "t": "Becomes PM; digital ID scrapped; rough sleeping drive"
+  },
+  {
+   "d": "2026-10-01",
+   "t": "VAT off household electricity"
+  },
+  {
+   "d": "2026-10-28",
+   "t": "First Budget (Chancellor John Healey)"
+  },
+  {
+   "d": "2026-12-17",
+   "t": "Hope for Britain 10-year plan published"
+  },
+  {
+   "d": "2027-01-01",
+   "t": "£2 bus fare cap; higher Bank Surcharge"
+  },
+  {
+   "d": "2027-02-01",
+   "t": "Your First Home applications open"
+  },
+  {
+   "d": "2027-04-01",
+   "t": "Pay and pension rises; business rates cuts; mayors' tax share"
+  },
+  {
+   "d": "2027-07-01",
+   "t": "Electricity VAT cut due to end"
+  },
+  {
+   "d": "2027-08-01",
+   "t": "Casey report on National Care Service (summer)"
+  },
+  {
+   "d": "2027-12-31",
+   "t": "Rail fare cap with Great British Railways; water ownership bill (2027)"
+  },
+  {
+   "d": "2028-04-01",
+   "t": "Free buses for 16–17s; all of England devolved by 2028"
+  },
+  {
+   "d": "2029-12-31",
+   "t": "General election due by 2029"
+  },
+  {
+   "d": "2030-04-01",
+   "t": "Triple lock change from 2030"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ between the <script id="ww-data"> tags.
 
 Usage: python3 gen.py index.html
 """
-import json, re, sys, datetime, urllib.request, urllib.parse
+import json, os, re, sys, datetime, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import devolved
 import calls
@@ -217,9 +217,16 @@ def main(path):
                 l["links"].pop("website")
 
     evidence = calls.build()
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pm_policies.json"), encoding="utf-8") as f:
+            pm = json.load(f)
+    except Exception as e:
+        print("pm_policies.json not loaded:", e, file=sys.stderr)
+        pm = None
 
     data = {
         "evidence": evidence,
+        "pm": pm,
         "devolved": dev,
         "generated": now.isoformat(timespec="minutes"),
         "since": since,

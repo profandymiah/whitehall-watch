@@ -25,3 +25,7 @@ To run it locally: `python3 gen.py index.html` (Python 3.9+, no extra packages).
 - **GOV.UK**: strategic authority tiers (Established, Mayoral, Foundation) under the English Devolution and Community Empowerment Act 2026.
 
 Not an official government website. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) and Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+
+## The Prime Minister's policies
+
+The "What are the Prime Minister's policies?" section is a hand-curated summary kept in `pm_policies.json` (policy, status, start date, linked legislation, source). `gen.py` copies it into the page on each refresh. It is not fetched automatically, so edit the file and update `reviewed` when policies change.
